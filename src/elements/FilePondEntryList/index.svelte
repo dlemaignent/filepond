@@ -505,7 +505,7 @@
 
         // test if we're dragging inside or outside of the drop area (not applicable for keyboard powered dragging)
         const { viewPosition } = dragInteraction;
-        if (!viewPosition) {
+        if (!viewPosition || !(dropRootRect ?? currentRect)) {
             return;
         }
 
@@ -576,7 +576,7 @@
     let dragState: DragState | undefined = $state.raw();
     $effect(() => {
         // we need current root rect to determine relative scroll offset
-        if (!dragInteraction) {
+        if (!dragInteraction || !(dropRootRect ?? currentRect)) {
             dragState = undefined;
             return;
         }
